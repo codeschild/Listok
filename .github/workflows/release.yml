@@ -1,0 +1,16 @@
+name: Release
+on:
+  push:
+    branches: [upload]
+    paths: [READY]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash assemble.sh
+      - run: gh release create "$(cat READY)" files/* --repo "$GITHUB_REPOSITORY" --target main --title "$(cat READY)" --notes "Файлы голосов Vosk и Silero для «Листка»."
+        env:
+          GH_TOKEN: ${{ github.token }}
